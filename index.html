@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reality Time Estimator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1220">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Planner tool</p>
+        <h1>Reality Time Estimator</h1>
+        <p class="lede">Adjust rosy estimates into calendar time that accounts for interruptions, learning, and rework.</p>
+      </div>
+      <div class="hero-badge">
+        <span>V1</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <form id="estimator-form" class="grid">
+        <div class="field">
+          <label for="idealHours">Estimated ideal hours</label>
+          <input type="number" id="idealHours" name="idealHours" min="0" step="0.25" required>
+        </div>
+        <div class="field">
+          <label for="hoursPerDay">Hours per day available</label>
+          <input type="number" id="hoursPerDay" name="hoursPerDay" min="0" step="0.25" required>
+        </div>
+        <div class="field">
+          <label for="daysPerWeek">Days per week available</label>
+          <input type="number" id="daysPerWeek" name="daysPerWeek" min="0" max="7" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="interruptionLevel">Interruption level</label>
+          <input type="range" id="interruptionLevel" name="interruptionLevel" min="1" max="5" step="1" value="3">
+          <div class="range-labels"><span>Calm</span><span>Chaotic</span></div>
+        </div>
+        <div class="field">
+          <label for="familiarity">Task familiarity</label>
+          <select id="familiarity" name="familiarity">
+            <option value="familiar">Familiar</option>
+            <option value="somewhat_new">Somewhat new</option>
+            <option value="new">New</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reworkFrequency">Rework frequency</label>
+          <input type="range" id="reworkFrequency" name="reworkFrequency" min="1" max="5" step="1" value="2">
+          <div class="range-labels"><span>Rare</span><span>Frequent</span></div>
+        </div>
+        <div class="field">
+          <label for="mentalDifficulty">Mental difficulty</label>
+          <input type="range" id="mentalDifficulty" name="mentalDifficulty" min="1" max="5" step="1" value="3">
+          <div class="range-labels"><span>Light</span><span>Heavy</span></div>
+        </div>
+      </form>
+      <div class="actions">
+        <button id="calculateBtn" type="button">Calculate Reality Time</button>
+        <p id="formError" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="card results" id="results" aria-live="polite">
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">Adjusted total hours</p>
+          <p class="result-number" id="adjustedHours">—</p>
+        </div>
+        <div>
+          <p class="eyebrow">Calendar range</p>
+          <p class="result-number" id="calendarRange">—</p>
+        </div>
+      </div>
+      <div class="results-grid">
+        <div>
+          <p class="eyebrow">Low–high hours</p>
+          <p id="hoursRange">—</p>
+        </div>
+        <div>
+          <p class="eyebrow">Weeks estimate</p>
+          <p id="weeksEstimate">—</p>
+        </div>
+        <div>
+          <p class="eyebrow">Days estimate</p>
+          <p id="daysEstimate">—</p>
+        </div>
+        <div>
+          <p class="eyebrow">Notes</p>
+          <p id="driverNotes">Add your inputs to see the main friction factors.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
